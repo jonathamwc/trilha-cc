@@ -1,0 +1,221 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Trilha CC — Ciência da Computação UVA</title>
+<meta name="claude:search" content="Fluxograma interativo do curso de Ciência da Computação da UVA, em Sobral. Permite ver pré-requisitos, marcar disciplinas, montar a grade de horários e buscar por professor. Visual azul-marinho com dourado e cores por período.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07111f;--card:#0e1d33;--ink:#ecf7ff;--mut:#93aac6;--line:#ffffff1c;--lime:#4ff0c8;--gold:var(--lime);--glass:#10223ccc;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#eef6fb;--card:#fff;--ink:#0b2038;--mut:#4d6680;--line:#2a10501a;--lime:#007f68;--glass:#ffffffd0;color-scheme:light}}
+:root[data-theme=light]{--bg:#eef6fb;--card:#fff;--ink:#0b2038;--mut:#4d6680;--line:#2a10501a;--lime:#007f68;--glass:#ffffffd0;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Figtree,system-ui,sans-serif;overflow-x:hidden;padding-bottom:96px}
+body::after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 20%,#1f7bff40,transparent 35%),radial-gradient(circle at 85% 35%,#4ff0c822,transparent 32%),radial-gradient(circle at 45% 85%,#2f6bff33,transparent 35%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(5%,-4%) rotate(8deg)}}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:8px;padding:4px;border-radius:18px;background:var(--line)}.seg button{padding:10px 2px;border-radius:14px;font-size:12px;font-weight:700;transition:background .25s,transform .25s}.seg button:active{transform:scale(.93)}.seg .on{color:#07111f}.seg .A{background:#c9d6ea}.seg .S{background:#ffc24b}.seg .C{background:#4ff0c8}.c.prof.C,.c.prof.S{background:#4ff0c8;color:#07111f;border-color:#4ff0c8}.c.prof.S{background:#ffc24b;border-color:#ffc24b}.c.prof.C small,.c.prof.S small,.c.prof.C .tag,.c.prof.S .tag{color:#07111f}.c.prof .tag{font-weight:800}.c.prof.C::after,.c.prof.S::after{display:none}.fim{display:block;font:700 12px Figtree,sans-serif;color:var(--lime);margin-top:4px}.col.done h2{opacity:.65}.col.done .c{opacity:.4}.col.done .c.dim{opacity:.18}.col.done .c.sel{opacity:1}.cell.opt{font:700 11px/1 monospace;border-style:dashed;color:var(--ink)}.cell.opt.on{color:#07111f}[hidden]{display:none!important}main{max-width:1200px;margin:auto;padding:14px}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 16px;width:100%;min-width:0}
+h1,h2,.big{font-family:Chakra Petch,Figtree,sans-serif}h1{font-size:clamp(38px,11vw,88px);line-height:.95;margin:0 0 12px;letter-spacing:-.045em}h2{font-size:17px;margin:0 0 10px}
+.hero{display:grid;gap:12px;align-items:center;padding:14px 4px}@media(min-width:760px){.hero{grid-template-columns:1.2fr 1fr}}
+.big{font-size:clamp(64px,19vw,120px);font-weight:800;color:var(--lime);line-height:1;letter-spacing:-.06em;margin-top:18px}
+.st{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.st div{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:10px 15px}.st b{display:block;font:600 19px Chakra Petch,sans-serif}
+.bunch{width:100%;max-width:430px;margin:auto;overflow:visible;filter:drop-shadow(0 24px 30px #0006)}
+.cell{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,1.8,.4,1);animation:pop .6s backwards}.cell:hover,.cell:focus-visible{transform:scale(1.3)}@keyframes pop{from{opacity:0;transform:translateY(-30px) scale(.3)}}
+.free{animation:pop .6s backwards,glow 2s 1.5s infinite}@keyframes glow{50%{filter:drop-shadow(0 0 8px #4ff0c8)}}
+.box{background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:20px;margin-top:12px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px}.cats small{display:flex;justify-content:space-between;gap:8px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0}.bar i{display:block;height:100%;border-radius:9px;background:var(--c,linear-gradient(90deg,#9b6bf2,#4ff0c8))}
+.nav{position:sticky;top:env(safe-area-inset-top,0);z-index:5;padding:10px 0}.nav input{background:var(--glass);backdrop-filter:blur(20px);border-radius:30px}
+.tabs{position:fixed;z-index:9;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:40px;background:var(--glass);backdrop-filter:blur(22px) saturate(1.8);border:1px solid var(--line);box-shadow:0 18px 40px #0007}
+.tabs button{position:relative;padding:12px 0;font-weight:700;font-size:11px}.tabs i{position:absolute;left:6px;top:6px;bottom:6px;width:calc((100% - 12px)/5);background:#4ff0c8;border-radius:30px;transition:transform .55s cubic-bezier(.3,1.5,.4,1)}.tabs .on{color:#05141c}
+.view{animation:in .5s cubic-bezier(.2,.9,.2,1)}@keyframes in{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.flow{position:relative;display:flex;gap:34px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 24px}.col{flex:0 0 min(74vw,240px);scroll-snap-align:start}
+.col h2{color:var(--c);font-size:22px}
+.c{position:relative;z-index:1;display:block;width:100%;text-align:left;margin-top:12px;padding:15px;border-radius:24px;background:var(--card);border:1px solid var(--line);transition:transform .35s cubic-bezier(.3,1.7,.4,1),opacity .3s,box-shadow .3s}
+.c:hover{transform:translateY(-4px);box-shadow:0 14px 34px -10px var(--c)}.c b{display:block;font-size:16px;line-height:1.2;padding-right:22px}.c::after{content:"";position:absolute;right:14px;top:16px;width:15px;height:15px;border-radius:50%;border:2px solid var(--c)}
+.c.C{background:linear-gradient(145deg,color-mix(in srgb,var(--c) 34%,var(--card)),var(--card) 80%)}.c.C::after,.c.S::after{background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--c) 30%)}
+.c small{display:block;color:var(--mut);margin-top:9px}.c time{display:block;font-size:12px;margin-top:5px;font-variant-numeric:tabular-nums}
+.av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#07111f;font-size:10px;font-weight:800;margin-right:6px}
+.tag{display:inline-block;font-size:12px;font-weight:600;margin-top:9px;color:var(--mut)}.C .tag{color:var(--ink)}.S .tag{color:var(--lime)}
+.dim{opacity:.18}.sel{outline:3px solid var(--lime);box-shadow:0 0 32px -4px var(--c)}
+.wires{position:absolute;left:0;top:0;pointer-events:none}.wires path{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:9 7;animation:run 1s linear infinite}@keyframes run{to{stroke-dashoffset:-16}}
+.grid{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.chips button{padding:8px 15px;border-radius:24px;border:1px solid var(--line);background:var(--card)}.chips .on{background:#4ff0c8;color:#05141c;font-weight:700}
+.week{display:grid;gap:12px}.day{display:none}.day.on{display:block}@media(min-width:850px){.week{grid-template-columns:repeat(5,minmax(0,1fr))}.day{display:block}.days{display:none}}
+.today h2{color:var(--lime)}.clash{outline:2px solid #ff5470}
+.tree{margin-left:8px;border-left:2px dashed #9b6bf2;padding-left:12px}.tree button{text-align:left;padding:7px 0}
+dialog{border:1px solid var(--line);border-radius:32px;background:var(--card);color:var(--ink);width:min(520px,94vw);padding:24px;max-height:86vh}dialog::backdrop{background:#0b0418cc;backdrop-filter:blur(8px)}dialog[open]{animation:in .4s}label{display:block;margin-top:12px;color:var(--mut)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(#000,transparent 85%)}
+.stage{text-align:center}.bot{width:min(100%,290px);overflow:visible;cursor:pointer}
+.float{animation:float 3.2s ease-in-out infinite}@keyframes float{50%{transform:translateY(-13px)}}
+.shadow{animation:sh 3.2s ease-in-out infinite;transform-origin:150px 292px}@keyframes sh{50%{transform:scale(.72);opacity:.5}}
+.wave{transform-origin:222px 205px;animation:wave 2.4s ease-in-out infinite}@keyframes wave{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(-38deg)}75%{transform:rotate(-12deg)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.led{animation:led 1s steps(2) infinite}@keyframes led{50%{opacity:.2}}#eyes{transition:transform .15s}
+.jump{animation:jump .7s}@keyframes jump{30%{transform:translateY(-30px) rotate(-6deg)}60%{transform:translateY(0) rotate(5deg)}}
+.say{display:inline-block;min-height:52px;background:var(--glass);border:1px solid #4ff0c8;border-radius:16px;padding:10px 16px;font-weight:600;max-width:300px}
+.mem{display:grid;grid-template-columns:repeat(17,1fr);gap:4px;max-width:430px;margin:14px auto 4px}
+.cell{aspect-ratio:1;padding:0;border-radius:4px;border:1.5px solid var(--c);transition:transform .25s}.cell:hover{transform:scale(1.5)}.cell.on{background:var(--c)}.cell.free{animation:led 1.6s ease-in-out infinite}
+.alert{border-radius:20px;padding:14px 16px;margin:10px 0;border:2px solid}.alert.ok{border-color:#4ff0c8;background:#4ff0c814}.alert.no{border-color:#ff5470;background:#ff547020}
+small.no,h2.no{color:#ff5470;font-weight:700}small.ok{color:var(--lime);font-weight:700}.warn{border-color:#ff5470}button:disabled{opacity:.55;cursor:not-allowed}summary{cursor:pointer;margin-top:8px;font-size:13px}
+.time{display:grid;grid-template-columns:28px repeat(5,minmax(0,1fr));gap:4px;background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:10px 8px 16px;margin-bottom:10px}
+.tc h2{text-align:center;font-size:13px;height:22px;margin:0 0 6px}.track,.hrs{position:relative;height:600px}.hrs{margin-top:28px}.hrs span{position:absolute;font-size:10px;color:var(--mut);transform:translateY(-50%)}
+.track{background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 13.333%);background-position:0 40px;border-radius:10px}.today .track{background-color:#4ff0c812}
+.ev{position:absolute;overflow:hidden;padding:3px 1px;border-radius:9px;border:1px solid #fff5;background:var(--c);color:#07111f;font-size:11px;font-weight:800;overflow-wrap:anywhere;animation:in .5s}
+.ev.red{background:repeating-linear-gradient(45deg,#ff5470 0 8px,#ff7a90 8px 16px);border:2px solid #fff}
+@media(prefers-reduced-motion:reduce){*,body::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<header class="hero" id="hero"></header><section class="box" id="off"></section>
+<div class="nav"><div><input id="q" type="search" placeholder="Buscar disciplina ou professor" aria-label="Buscar"><div class="tabs" id="tabs"><i></i></div></div></div>
+<div id="view"></div><p style="text-align:center;color:var(--mut);font-size:12px">Feito por aluno, não é um site oficial da UVA. Confira horários e matrícula no Sistema do Aluno. Seu progresso fica salvo só no seu navegador.</p></main><dialog id="dlg"></dialog>
+<script>
+const RAW=`1|Lógica de Programação|100||Walisson Ferreira|seg 14:00-17:30, ter 14:00-17:30
+1|Cálculo I|80||Marcus Fabius Bonnet|seg 08:00-09:40, qua 08:00-11:30
+1|Inglês Instrumental|60||Vanessa Alves|qua 18:30-22:00
+1|Lógica Matemática|80||Hudson Costa|ter 08:00-11:30, qua 14:00-15:40
+1|Introdução a Ciências da Computação|60||Eder Jacques|qui 08:00-11:30
+2|Álgebra Linear|60||Davi Ribeiro|qua 14:00-17:30
+2|Circuitos Digitais|60||Walisson Ferreira|qua 08:00-11:30|3
+2|Laboratório de Programação|60||Paulo Regis|qui 14:00-17:30|0
+2|Cálculo II|80||Luan Vieira|seg 15:50-17:30, ter 14:00-17:30|1
+2|Matemática Discreta|80||Hudson Costa|seg 09:50-11:30, qui 08:00-11:30|3
+2|Linguagem de Programação I|60||Eder Jacques|ter 08:00-11:30|0
+3|Estrutura de Dados|100||Paulo Regis|ter 14:00-17:30, sex 08:00-11:30|7,10
+3|Física|80||Calebe de Andrade Alves|seg 20:20-22:00, qua 18:30-22:00
+3|Cálculo Numérico|60||Rosangela Marques|seg 14:00-17:30|5,8,7
+3|Introdução à Estatística|60||Hudson Costa|qua 15:50-17:30, qui 15:50-17:30
+3|Arquitetura de Computadores|60||Walisson Ferreira|seg 07:10-12:10|6
+4|Metodologia do Trabalho Científico|60||Lourival Gerardo|seg 18:30-22:00
+4|Algoritmos para Grafos|60||Rosangela Marques|ter 14:00-15:40, qua 14:00-15:40|9,11
+4|Banco de Dados I|60||Placido Marinho|ter 18:30-20:10, qua 18:30-22:00|11
+4|Estatística com Apoio Computacional|60||Paulo Regis|qua 08:00-11:30|14
+4|Programação Orientada a Objetos|100||Placido Marinho|seg 18:30-22:00, qua 15:50-18:20|11
+4|Tecnologia da Informação|60||Marcio de Vasconcelos|ter 18:30-22:00|4
+5|Engenharia de Software|60||Thales Damasceno|seg 14:00-17:30|18
+5|Construção e Análise de Algoritmos|80||Claudio Soares|seg 18:30-22:00, qua 14:00-17:30|9,11,17
+5|Projeto Integrador I|80||Jose Alex Pontes Martins|qui 08:00-11:30 (Sala 39)|18,20
+5|Banco de Dados II|60||Lorena Pereira|ter 08:00-11:30 (Informática II), qua 08:00-09:40 (Informática II)|18,20
+5|Computação Gráfica|60||Gilzamir Ferreira|ter 14:00-15:40 (Informática II), qua 09:50-11:30 (Sala 39)|5,20
+6|Sistemas Operacionais|60||Walisson Ferreira|seg 18:30-22:00, ter 18:30-20:10|15
+6|Análise e Projeto de Sistemas|60||Thales Damasceno|sex 14:00-17:30|22
+6|Redes de Computadores|60||Lourival Gerardo|ter 20:20-22:00, qui 18:30-22:00|15,12
+6|Linguagens Formais e Autômatos|80||Claudio Soares|seg 14:00-17:30, qua 18:30-22:00|9
+7|Projeto de TCC|60||Lorena Pereira|seg 11:30-12:20, seg 13:10-14:00, sex 11:30-12:20, sex 13:10-14:00|13,25,23
+7|Compiladores|80||Eder Jacques|ter 18:30-22:00, qua 17:30-19:20|7,30
+7|Computação e Sociedade|60||Marcio de Vasconcelos|qua 08:00-11:30
+7|Inteligência Artificial|60||Gilzamir Ferreira|ter 15:50-18:20 (Informática II), qua 14:50-16:40 (Informática II)|3,10
+7|Sistemas Distribuídos|60||Thales Damasceno|qua 18:30-22:00 (Informática I)|29,27
+7|Projeto Integrador II|80||||25,24,28
+8|Trabalho de Conclusão de Curso (TCC)|80||Lorena Pereira|seg 11:30-14:00, sex 11:30-14:00|31
+8|Optativa Eletiva|60
+8|Laboratório de Desenvolvimento de Software|60||Thales Damasceno|seg 18:30-22:00
+9|Administração de Sistemas e Serviços|60||Marcio de Vasconcelos|ter 08:00-11:30
+9|Computação Algébrica|60||||1
+9|Contabilidade Geral|60
+9|Desafios de Programação|60
+9|Desenvolvimento de Jogos|60||||8,15,12,26
+9|Direito e Legislação|60
+9|Empreendedorismo|60||Raimundo Inacio|ter 14:00-17:30
+9|Estágio Supervisionado|60||Jose Alex Pontes Martins|seg 18:30-22:00
+9|Gerenciamento de Redes de Computadores|60||||29
+9|Gerenciamento de Projetos|60
+9|Governança de TI|60
+9|Hardware Básico|60
+9|Informática na Educação|60
+9|Introdução à Administração|60||Marcio de Vasconcelos|qua 18:30-22:00
+9|Introdução à Ciência de Dados|60||Hudson Costa|ter 14:00-15:40, qui 14:00-15:40|7,14,18
+9|Introdução à Economia|60
+9|Introdução às Telecomunicações|60
+9|Linguagem de Programação II|60||||10
+9|Linguagem de Programação III|60||||10
+9|Matemática Comercial e Financeira|60||Jose Hamilton|qua 14:00-17:30
+9|Metaheurísticas|60||||23
+9|Processamento Digital de Imagens|60
+9|Programação Linear|60||||5
+9|Redes Neurais Artificiais|60
+9|Teoria dos Grafos|60||||9
+9|Tópicos Avançados em Banco de Dados|60||Lorena Pereira|seg 18:30-22:00|25
+9|Tópicos Avançados em Engenharia de Software|60||||22
+9|Visão Computacional|60`;
+const $=s=>document.querySelector(s),KEY='uvaflow-cc-2025';
+let S={s:{},p:{},h:{},off:null};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(S.me===undefined){try{S.me=!!localStorage.getItem(KEY)}catch(e){S.me=false}}
+if(!S.v2){[24,25,26,31,34,35].forEach(i=>{delete S.h[i];delete S.p[i]});S.v2=1;save()}
+if(S.p[47]==='Jose Alex')delete S.p[47];
+const D=RAW.split('\n').map((l,i)=>{const[p,n,c,s,pr,h,r]=l.split('|');return{i,p:+p,n,c:+c,s:S.s[i]??((S.me&&s)||'A'),pr:S.p[i]??(pr||''),h:S.h[i]??(h||''),r:r?r.split(',').map(Number):[]}});
+const COL=['#4c7dff','#32a8ee','#22bfc4','#35c47c','#b5c832','#f29b3f','#f4685a','#ee5aa8','#9b6bf2'],ST={C:'Cursada',S:'Cursando',A:'A cursar'},DAYS=['seg','ter','qua','qui','sex'],
+CAT=[['Disciplinas obrigatórias',1200,2380],['Disciplinas optativas',60,300],['Estágio',0,0],['Disciplinas práticas',0,0],['Atividades complementares',0,100],['Atividades de extensão',0,320],['TCC',0,140]];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const miss=d=>d.r.filter(i=>D[i].s!=='C').map(i=>D[i].n),locked=d=>d.s==='A'&&miss(d).length>0,free=d=>d.s==='A'&&d.r.every(i=>D[i].s==='C'),next=i=>D.filter(d=>d.r.includes(i)),per=p=>p===9?'Optativas':p+'º período';
+const times=d=>[...d.h.matchAll(/(seg|ter|qua|qui|sex)\s*(\d\d?):(\d\d)\s*[-–]\s*(\d\d?):(\d\d)/g)].map(m=>({d,day:m[1],a:+m[2]*60+ +m[3],b:+m[4]*60+ +m[5],t:`${m[2]}:${m[3]}–${m[4]}:${m[5]}`}));
+const shown=d=>d.p<9||[59,40,63,46,54,65,53,47].includes(d.i)||d.s!=='A',hit=d=>shown(d)&&(!$('#q').value||norm(d.n+' '+d.pr).includes(norm($('#q').value)));
+const card=(d,x='',t)=>`<button class="c ${d.s} ${x}" style="--c:${COL[d.p-1]}" data-${t?'open':'pick'}="${d.i}"><b>${locked(d)?'🔒 ':''}${d.n}</b><small>${d.pr?`<span class="av">${esc(d.pr.split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join(''))}</span>${esc(d.pr)}, `:''}${d.c}h</small><time>${esc(d.h)}</time><span class="tag">${ST[d.s]}${free(d)?', liberada':''}</span></button>`;
+let tab=4,sel=null,day=Math.max(0,Math.min(4,new Date().getDay()-1)),filt=D.some(d=>d.s==='S')?'S':'L',lf='T',chain=23,edit=false;
+function off(){const was=S.me?RAW.split('\n').map((l,i)=>![17,18,19,20,22,29].includes(i)&&l.split('|')[3]==='C'):[];return CAT.map((c,k)=>{let v=S.me?c[1]:0;if(k===4||k===5)v=S.off?S.off[k][0]:c[1];else D.forEach((d,i)=>{const cat=d.p===9||i===38?1:i===31||i===37?6:0;if(cat===k)v+=((d.s==='C')-(was[i]||0))*d.c});return[Math.max(0,Math.min(c[2],v)),c[2]]})}
+function head(anim){const o=off(),done=o.reduce((a,c)=>a+c[0],0),tot=o.reduce((a,c)=>a+c[1],0),pc=tot?Math.round(done/tot*100):0,L=2*Math.PI*56;
+const cells=D.filter(d=>d.p<9&&d.i!==38).map(d=>`<button class="cell ${d.s!=='A'?'on':''} ${free(d)?'free':''}" style="--c:${COL[d.p-1]}" data-open="${d.i}" title="${d.n}" aria-label="${d.n}, ${ST[d.s]}"></button>`).join('')+Array.from({length:o[1][1]/60},(_,k)=>`<button class="cell opt ${k<Math.floor(o[1][0]/60)?'on':''}" style="--c:${COL[8]}" data-opts aria-label="Optativa ${k+1}">+</button>`).join('');
+const bot=`<svg class="bot" viewBox="0 0 300 305" role="button" tabindex="0" aria-label="Robô Bit: toque para ouvir uma dica"><ellipse class="shadow" cx="150" cy="292" rx="70" ry="9" fill="#0006"/><g class="float"><path d="M150 52V24" stroke="#8aa4c0" stroke-width="7"/><rect class="led" x="138" y="6" width="24" height="22" rx="5" fill="#ffc24b"/>
+<rect x="55" y="48" width="190" height="135" rx="26" fill="#ffc24b"/><rect x="72" y="64" width="156" height="103" rx="14" fill="#06202b"/><g id="eyes" fill="#4ff0c8"><rect class="blink" x="103" y="91" width="24" height="30" rx="5"/><rect class="blink" x="173" y="91" width="24" height="30" rx="5"/></g><path d="M124 138h10v9h32v-9h10" stroke="#4ff0c8" stroke-width="6" fill="none"/>
+<rect x="128" y="183" width="44" height="12" fill="#8aa4c0"/><rect x="92" y="194" width="116" height="66" rx="12" fill="#e59b24"/><text x="150" y="235" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#06202b">&lt;/&gt;</text>
+<path d="M92 210Q55 220 62 250" stroke="#8aa4c0" stroke-width="12" fill="none" stroke-linecap="round"/><path class="wave" d="M208 210Q248 205 252 168" stroke="#8aa4c0" stroke-width="12" fill="none" stroke-linecap="round"/><rect x="80" y="258" width="140" height="26" rx="13" fill="#38516f"/><path d="M96 271h108" stroke="#93aac6" stroke-width="8" stroke-dasharray="8 12"/></g></svg>`;
+$('#hero').innerHTML=`<div><h1>Trilha CC</h1><div>Ciência da Computação, Sobral (CIDAO)<br><small>Fluxo 2025.1 – Resolução nº 08/024 CEPE</small></div><div class="big">${pc}%</div><div>do curso concluído</div><div class="st"><div><b>${done}h</b>cursadas</div><div><b>${tot-done}h</b>a cursar</div><div><b>${D.filter(d=>free(d)&&shown(d)).length}</b>liberadas</div></div></div><div class="stage"><div class="say" id="say" aria-live="polite">Oi, eu sou o Bit. Toque em mim!</div><br>${bot}<div class="mem">${cells}</div><small>Cada bloco é uma disciplina. Os blocos com + são as optativas (300h): toque para escolher.</small></div>`;
+$('#off').innerHTML=`<h2>Andamento ${S.me?'oficial ':''}do curso</h2><p><b>${done}h de ${tot}h (${pc}%)</b>, faltam ${tot-done}h. <small>${S.me?'Sistema Acadêmico até o semestre anterior, somado às disciplinas cursadas de 2026.2 em diante.':'Marque suas disciplinas como cursadas para ver seu progresso.'}</small></p><div class="cats">${CAT.map((c,i)=>`<div style="--c:${COL[i]}"><small><span>${c[0]}</span><b>${o[i][0]}/${o[i][1]}h</b></small><div class="bar"><i style="width:${o[i][1]?Math.min(100,o[i][0]/o[i][1]*100):0}%"></i></div>${edit&&(i===4||i===5)?`<input type="number" min="0" data-off="${i}" value="${o[i][0]}" aria-label="Horas cursadas: ${c[0]}">`:`<small>faltam ${Math.max(0,o[i][1]-o[i][0])}h</small>`}</div>`).join('')}</div><div class="chips"><button data-ed>${edit?'Salvar horas':'Atualizar extensão e complementares'}</button></div>`}
+const chips=(list,cur,k)=>`<div class="chips">${list.map(([v,t])=>`<button class="${v==cur?'on':''}" data-${k}="${v}">${t}</button>`).join('')}</div>`;
+function walk(i,f,set=new Set){f(i).forEach(j=>{set.add(j);walk(j,f,set)});return set}
+const up=i=>D[i].r,down=i=>next(i).map(d=>d.i);
+const tree=(i,f,seen=0)=>f(i).map(j=>`<div class="tree"><button data-open="${j}">${D[j].n} <small>(${ST[D[j].s]})</small></button>${seen<8?tree(j,f,seen+1):''}</div>`).join('');
+S.m=S.m||[];let mf='L';
+const hm=v=>String(v/60|0).padStart(2,'0')+':'+String(v%60).padStart(2,'0');
+const clashes=(a,b)=>times(a).flatMap(x=>times(b).filter(y=>x.day===y.day&&x.a<y.b&&y.a<x.b).map(y=>`${x.day} ${hm(Math.max(x.a,y.a))}–${hm(Math.min(x.b,y.b))}`));
+const pairs=(l,d)=>(d?l.map(o=>[d,o]):l.flatMap((a,i)=>l.slice(i+1).map(b=>[a,b]))).flatMap(([a,b])=>{const c=clashes(a,b);return c.length?[`${d?'':a.n+' × '}${b.n} (${c.join(', ')})`]:[]});
+const short=n=>{const w=n.split(' ').filter(w=>w.length>2||/^I+$/.test(w));return w.length>1?w.map(w=>/^I+$/.test(w)?' '+w:w[0].toUpperCase()).join(''):n.slice(0,6)};
+const seg=d=>`<div class="seg" role="group" aria-label="Status de ${d.n}">${[['A','○ A cursar'],['S','▶ Cursando'],['C','✓ Cursada']].map(([v,t])=>{const l=v==='S'&&locked(d);return`<button class="${d.s===v?'on '+v:''}" aria-pressed="${d.s===v}" data-st="${v}" data-i="${d.i}" ${l?'disabled':''}>${l?'🔒 Cursando':t}</button>`}).join('')}</div>`;
+S.m.forEach(i=>{if(D[i].s==='A'&&free(D[i]))D[i].s=S.s[i]='S'});S.m=[];save();
+function view(){let h='';
+if(tab===0){const rel=sel===null?null:new Set([sel,...walk(sel,up),...walk(sel,down)]);
+h=(sel===null?'<p>Toque numa disciplina para ver a cadeia dela.</p>':`<div class="chips"><button class="on" data-open="${sel}">Ver detalhes de ${D[sel].n}</button><button data-clear>Limpar destaque</button></div>`)+chips([['all','Todas as disciplinas'],['rest','Só o que falta']],S.only?'rest':'all','only')+'<div class="flow">'+COL.map((c,k)=>{const all=D.filter(d=>d.p===k+1);const done=k<8&&all.every(d=>d.s==='C');return`<div class="col ${done?'done':''}" style="--c:${c}"><h2>${per(k+1)}${done?'<span class="fim">✓ Concluído</span>':''}</h2><div class="bar"><i style="width:${all.filter(d=>d.s==='C').length/all.length*100}%"></i></div>${all.filter(d=>hit(d)&&(!S.only||d.s!=='C')).map(d=>card(d,rel?(d.i===sel?'sel':rel.has(d.i)?'':'dim'):'')).join('')}</div>`}).join('')+'</div>'}
+if(tab===1){const mine=D.filter(d=>d.s==='S'||(S.m.includes(d.i)&&free(d))),all=mine.flatMap(times),bad=pairs(mine);
+const list=D.filter(d=>hit(d)&&d.h&&(mf==='C'?d.s==='C':d.s==='S'||(d.s==='A'&&(mf==='A'||free(d))))).sort((a,b)=>(b.s==='S')-(a.s==='S')||a.p-b.p),noh=D.filter(d=>d.s==='A'&&free(d)&&!d.h&&shown(d));
+const now=new Date,n=now.getDay(),m=now.getHours()*60+now.getMinutes(),nx=all.map(x=>{let w=(DAYS.indexOf(x.day)+1-n+7)%7;if(!w&&x.a<=m)w=7;return[w*1440+x.a,x]}).sort((a,b)=>a[0]-b[0])[0];
+const cols=DAYS.map((t,k)=>{const ends=[],ev=all.filter(x=>x.day===t).sort((a,b)=>a.a-b.a).map(x=>{let l=ends.findIndex(e=>e<=x.a);if(l<0)l=ends.length;ends[l]=x.b;return[x,l]});
+return`<div class="tc ${k===n-1?'today':''}"><h2>${t}</h2><div class="track">${ev.map(([x,l])=>{const red=all.some(y=>y.d!==x.d&&y.day===t&&x.a<y.b&&y.a<x.b);return`<button class="ev ${red?'red':''}" style="--c:${COL[x.d.p-1]};top:${(x.a-420)/9}%;height:${(x.b-x.a)/9}%;left:${l*100/ends.length}%;width:${100/ends.length}%" data-open="${x.d.i}" title="${x.d.n}, ${x.t}">${red?'⚠ ':''}${short(x.d.n)}</button>`}).join('')}</div></div>`}).join('');
+h=`<h2>Monte sua grade</h2><p>${mine.length} disciplinas, ${mine.reduce((a,d)=>a+d.c,0)}h.${nx?` Próxima aula: <b>${nx[1].d.n}</b>, ${nx[1].day} ${nx[1].t}.`:' Marque disciplinas como Cursando abaixo.'}</p>
+<div class="alert ${bad.length?'no':'ok'}" role="status">${bad.length?`<b>⚠ ${bad.length} choque(s) na sua grade</b>${bad.map(t=>`<div>${t}</div>`).join('')}`:'<b>✓ Nenhum choque na sua grade</b>'}</div>
+<div class="time"><div class="hrs">${[8,10,12,14,16,18,20,22].map(v=>`<span style="top:${(v*60-420)/9}%">${v}h</span>`).join('')}</div>${cols}</div>
+${chips([['L','Só liberadas'],['A','Todas a cursar'],['C','Cursadas']],mf,'mf')}<div class="grid">${list.map(d=>{const on=mine.includes(d),x=pairs(mine.filter(o=>o!==d),d),other=list.filter(o=>o!==d&&clashes(d,o).length);
+return`<div class="c ${x.length?'warn':''}" style="--c:${COL[d.p-1]}"><b>${locked(d)?'🔒 ':''}${d.n}</b><time>${esc(d.h)}</time><small class="${x.length?'no':'ok'}">${x.length?`⚠ ${on?'Choca':'Se pegar, vai chocar'} com:<br>${x.join('<br>')}`:on?'✓ Na grade, sem choque':locked(d)?'':'✓ Cabe na sua grade'}</small>${locked(d)?`<small class="no">🔒 Falta cursar: ${miss(d).join(', ')}</small>`:''}${other.length?`<details><summary>Choca com ${other.length} desta lista</summary><small>${other.map(o=>`${o.n} (${clashes(d,o).join(', ')})`).join('<br>')}</small></details>`:''}${seg(d)}</div>`}).join('')||'Nada encontrado.'}</div>${noh.length?`<p><small>Liberadas sem horário cadastrado: ${noh.map(d=>d.n).join(', ')}.</small></p>`:''}`}
+if(tab===2){const l=D.filter(d=>hit(d)&&(lf==='T'||(lf==='L'?free(d):d.s===lf)));h=chips([['T','Todas'],['C','Cursadas'],['S','Cursando'],['A','A cursar'],['L','Liberadas']],lf,'lf')+`<p>${l.length} disciplinas</p><div class="grid">${l.map(d=>`<div>${card(d,'',1)}${seg(d)}</div>`).join('')||'Nada encontrado. Tente outro nome ou filtro.'}</div>`}
+if(tab===3){const g={};D.filter(hit).forEach(d=>(g[d.pr||'Sem professor definido']??=[]).push(d));
+const names=Object.keys(g).sort((a,b)=>(a.startsWith('Sem ')-b.startsWith('Sem '))||a.localeCompare(b,'pt'));
+h=`<h2>Professores</h2><p>Busque pelo nome do professor ou da matéria.</p><div class="grid">${names.map(n=>`<div class="box"><h2>${esc(n)}</h2><small>${g[n].length} disciplina(s)</small>${g[n].map(d=>`<button class="c prof ${d.s}" style="--c:${COL[d.p-1]}" data-open="${d.i}"><b>${locked(d)?'🔒 ':''}${d.n}</b><small>${per(d.p)}</small><span class="tag">${d.s==='C'?'✓ ':d.s==='S'?'▶ ':''}${ST[d.s]}</span><time>${esc(d.h)}</time></button>`).join('')}</div>`).join('')||'Nada encontrado. Tente outro nome.'}</div>`}
+$('#view').innerHTML=h}
+function wires(){const f=$('.flow');if(!f||sel===null)return;const rel=new Set([sel,...walk(sel,up),...walk(sel,down)]),el=i=>f.querySelector(`[data-pick="${i}"]`);
+const l=[...rel].flatMap(i=>D[i].r.filter(r=>rel.has(r)&&el(r)&&el(i)).map(r=>{const a=el(r),b=el(i),x=a.offsetLeft+a.offsetWidth,y=a.offsetTop+a.offsetHeight/2,X=b.offsetLeft,Y=b.offsetTop+b.offsetHeight/2;return`<path stroke="${COL[D[i].p-1]}" d="M${x} ${y}C${x+50} ${y} ${X-50} ${Y} ${X} ${Y}"/>`})).join('');
+f.insertAdjacentHTML('beforeend',`<svg class="wires" width="${f.scrollWidth}" height="${f.scrollHeight}">${l}</svg>`)}
+function go(anim){const v=$('#view');view();if(anim){v.classList.remove('view');void v.offsetWidth;v.classList.add('view')}
+wires();$('#tabs i').style.transform=`translateX(${[1,2,3,4,0][tab]*100}%)`;$('#hero').hidden=$('#off').hidden=tab!==4;$('#q').hidden=tab!==2&&tab!==3;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',+b.dataset.tab===tab))}
+function opts(){const b=$('#dlg');b.dataset.v='opts';b.innerHTML=`<h2>Optativas ofertadas</h2><p>Você precisa de 300h. Já tem ${off()[1][0]}h.</p>${[59,40,63,46,54,65,53,47].map(i=>`<p><b>${locked(D[i])?'🔒 ':''}${D[i].n}</b><br><small>${esc(D[i].h)||'Horário ainda não informado'}</small></p>${seg(D[i])}`).join('')}<div class="chips"><button data-close>Fechar</button></div>`;if(!b.open)b.showModal()}
+function open(i){$('#dlg').dataset.v='';const d=D[i],names=a=>a.map(x=>x.n).join(', ')||'nenhum';$('#dlg').innerHTML=`<h2>${d.n}</h2><p>${per(d.p)}, ${d.c}h, ${d.p===9?'optativa':i===38?'eletiva':'obrigatória'}</p><p><b>Pré-requisitos:</b> ${names(d.r.map(j=>D[j]))}<br><b>Destrava:</b> ${names(next(i))}</p>${seg(d)}<label>Professor<input id="ep" value="${esc(d.pr)}"></label><label>Horários (ex.: seg 14:00-17:30, qua 08:00-09:40)<input id="eh" value="${esc(d.h)}"></label><div class="chips"><button class="on" data-save="${i}">Salvar disciplina</button><button data-close>Fechar</button></div>`;$('#dlg').showModal()}
+$('#tabs').insertAdjacentHTML('beforeend',[[4,'Início'],[0,'Fluxo'],[1,'Horários'],[2,'Lista'],[3,'Professores']].map(([i,t])=>`<button data-tab="${i}">${t}</button>`).join(''));
+document.addEventListener('click',e=>{const b=e.target.closest('button,.cell');if(!b)return;const k=b.dataset;
+if('tab'in k){tab=+k.tab;$('#q').value='';go(1);scrollTo(0,0)}else if('pick'in k){const x=$('.flow').scrollLeft;sel=+k.pick;go();$('.flow').scrollLeft=x}
+else if('clear'in k){sel=null;go()}else if('open'in k)open(+k.open)
+else if('filt'in k){filt=isNaN(k.filt)?k.filt:+k.filt;go()}else if('day'in k){day=+k.day;go(1)}else if('lf'in k){lf=k.lf;go()}
+else if('st'in k){const i=+k.i,d=D[i],v=k.st,y=scrollY,modal=$('#dlg').open;d.s=S.s[i]=v;save();if(modal)$('#dlg').close();head();go();scrollTo(0,y);
+const x=v==='S'?pairs(D.filter(o=>o!==d&&o.s==='S'),d):[];
+if(x.length){$('#dlg').innerHTML=`<h2 class="no">⚠ Alerta de choque</h2><p><b>${d.n}</b> choca com:</p><p>${x.join('<br>')}</p><div class="chips"><button class="on" data-st="A" data-i="${i}" data-x>Voltar para A cursar</button><button data-close>Manter mesmo assim</button></div>`;$('#dlg').showModal()}
+else if(modal&&!('x'in k))$('#dlg').dataset.v==='opts'?opts():open(i)}
+else if('opts'in k)opts()
+else if('me'in k){S.me=true;S.s={};const L=RAW.split('\n');D.forEach((d,i)=>d.s=L[i].split('|')[3]||'A');save();head();go()}
+else if('only'in k){S.only=k.only==='rest';save();go()}else if('mf'in k){mf=k.mf;go()}else if('mat'in k){const i=+k.mat,d=D[i],had=S.m.includes(i),y=scrollY;S.m=had?S.m.filter(v=>v!==i):[...S.m,i];save();go();scrollTo(0,y);
+const x=had?[]:pairs(D.filter(o=>o!==d&&(o.s==='S'||(S.m.includes(o.i)&&o.s!=='C'))),d);
+if(x.length){$('#dlg').innerHTML=`<h2 class="no">⚠ Alerta de choque</h2><p><b>${d.n}</b> vai chocar com:</p><p>${x.join('<br>')}</p><div class="chips"><button class="on" data-mat="${i}" data-x>Remover da grade</button><button data-close>Manter mesmo assim</button></div>`;$('#dlg').showModal()}
+if('x'in k)$('#dlg').close()}
+else if('close'in k)$('#dlg').close()
+else if('save'in k){const i=+k.save,d=D[i];d.pr=S.p[i]=$('#ep').value.trim();d.h=S.h[i]=$('#eh').value.trim();save();$('#dlg').close();head();go()}
+else if('ed'in k){if(edit){S.off=off().map((c,i)=>{const el=$(`[data-off="${i}"]`);return[el?Math.max(0,+el.value||0):c[0],c[1]]});save()}edit=!edit;head()}});
+document.addEventListener('change',e=>{if(e.target.id==='ch'){chain=+e.target.value;go()}});
+let tip=0;function talk(){const f=D.filter(d=>free(d)&&shown(d)),t=[`Você tem ${f.length} disciplinas liberadas.`,...f.slice(0,5).map(d=>`Que tal cursar ${d.n}?`),'Toque num bloco abaixo para abrir a disciplina.'];$('#say').textContent=t[tip++%t.length];const b=$('.bot');b.classList.remove('jump');void b.getBoundingClientRect();b.classList.add('jump')}
+document.addEventListener('click',e=>{if(e.target.closest('.bot'))talk()});
+document.addEventListener('pointermove',e=>{const b=$('.bot');if(!b)return;const r=b.getBoundingClientRect(),c=v=>Math.max(-7,Math.min(7,v/30));$('#eyes').style.transform=`translate(${c(e.clientX-r.x-r.width/2)}px,${c(e.clientY-r.y-r.height/3)}px)`});
+document.addEventListener('keydown',e=>{if(e.target.closest('.bot')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();talk()}});
+$('#q').addEventListener('input',()=>go());head(1);go(1);
+</script></body></html>
