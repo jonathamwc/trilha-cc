@@ -60,12 +60,33 @@ small.no,h2.no{color:#ff5470;font-weight:700}small.ok{color:var(--lime);font-wei
 .ev{position:absolute;overflow:hidden;padding:3px 1px;border-radius:9px;border:1px solid #fff5;background:var(--c);color:#07111f;font-size:11px;font-weight:800;overflow-wrap:anywhere;animation:in .5s}
 .ev.red{background:repeating-linear-gradient(45deg,#ff5470 0 8px,#ff7a90 8px 16px);border:2px solid #fff}
 @media(prefers-reduced-motion:reduce){*,body::after{animation:none!important;transition:none!important}}
+.tabs{left:14px;right:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;padding:0;margin:0;background:none;border:0;box-shadow:none;backdrop-filter:none;visibility:hidden;transition:visibility 0s .35s}
+.tabs i{display:none}.tabs button{display:flex;align-items:center;gap:10px;padding:0;font-size:14px;opacity:0;transform:translateY(30px) scale(.6);transition:opacity .25s,transform .4s cubic-bezier(.3,1.6,.4,1)}
+.open .tabs{visibility:visible;transition:none}.open .tabs button{opacity:1;transform:none}.tabs .on{color:var(--ink)}
+.tabs button:nth-of-type(5){transition-delay:0s}.tabs button:nth-of-type(4){transition-delay:.04s}.tabs button:nth-of-type(3){transition-delay:.08s}.tabs button:nth-of-type(2){transition-delay:.12s}.tabs button:nth-of-type(1){transition-delay:.16s}
+.tabs svg,#fab{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--card);box-shadow:0 10px 26px #0006}.tabs svg{padding:15px}
+svg.ic,.tabs svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs span{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:9px 16px;font-weight:700;box-shadow:0 8px 20px #0005}
+.tabs .on svg,.tabs .on span{background:#4ff0c8;color:#05141c}
+#fab{position:fixed;z-index:10;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;background:#4ff0c8;color:#05141c;transition:transform .3s}#fab svg{width:26px;height:26px}.open #fab{transform:scale(1.12) rotate(-8deg)}
+.ph{display:flex;gap:10px;align-items:center;margin-top:20px}.ph h2{margin:0;flex:1;font-size:22px;text-transform:uppercase}.ph button{font-weight:800;padding:8px}
+.row{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;margin-top:9px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:18px;font-weight:600}.row small{display:block;margin-top:4px}
+.row.nota{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.nota input{width:84px;flex:none}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border:1px solid var(--line);border-radius:20px;padding:14px}.sw small{display:block;color:var(--mut)}.sw i{flex:none;width:54px;height:32px;border-radius:20px;background:#7a859a;position:relative;transition:.3s}.sw i::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.3s cubic-bezier(.3,1.5,.4,1)}.sw.on i{background:#35c47c}.sw.on i::after{left:25px}
+.hora{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:6px 12px;margin:0 6px 6px 0;text-transform:uppercase;font-size:13px}.mais{width:100%;padding:13px;border-radius:16px;background:#4ff0c8;color:#05141c;font-weight:800}.x{float:right;font-size:20px;padding:4px 8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-bottom:6px}.cal button{aspect-ratio:1;border-radius:12px;background:var(--card);border:1px solid var(--line)}.cal .tem{background:#f29b3f;color:#160a02;font-weight:800}.cal .fer{background:#ff5470}.cal .hj{outline:3px solid #4ff0c8}.box input{margin-bottom:8px}
+.linha{display:flex;gap:6px;align-items:stretch}.linha .row{flex:1;min-width:0;transition:transform .2s,background .3s,opacity .3s}.linha .row:active{transform:scale(.97)}.info{margin-top:9px;width:42px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:18px}
+.row.na{background:color-mix(in srgb,#4ff0c8 22%,var(--card));border-color:#4ff0c8}.row.travada{opacity:.6}.row.shake{animation:shake .45s}@keyframes shake{25%{transform:translateX(-9px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.ev{animation:none}.ev.novo{animation:pop .5s cubic-bezier(.3,1.6,.4,1)}
+#toast{position:fixed;z-index:20;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));max-width:480px;margin:auto;padding:14px 18px;border-radius:20px;font-weight:700;box-shadow:0 16px 36px #0008;opacity:0;pointer-events:none;transform:translateY(-30px);transition:.35s cubic-bezier(.3,1.5,.4,1)}#toast.on{opacity:1;transform:none}#toast.ok{background:#4ff0c8;color:#05141c}#toast.no{background:#ff5470;color:#1a0308}
+.horas{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.horas b{font:700 54px/1 "Chakra Petch",sans-serif;color:var(--lime)}
 </style></head><body><main>
 <header class="hero" id="hero"></header><section class="box" id="off"></section>
 <div class="nav"><div><input id="q" type="search" placeholder="Buscar disciplina ou professor" aria-label="Buscar"><div class="tabs" id="tabs"><i></i></div></div></div>
 <div id="view"></div><p style="text-align:center;color:var(--mut);font-size:12px">Feito por aluno, não é um site oficial da UVA. Confira horários e matrícula no Sistema do Aluno. Seu progresso fica salvo só no seu navegador.</p></main><dialog id="dlg"></dialog>
 <script>
-const RAW=`1|Lógica de Programação|100||Walisson Ferreira|seg 14:00-17:30, ter 14:00-17:30
+const OLD=(()=>{try{return localStorage.getItem('trilha-fluxo')==='antigo'}catch(e){return false}})(),OP=OLD?10:9;
+let RAW=`1|Lógica de Programação|100||Walisson Ferreira|seg 14:00-17:30, ter 14:00-17:30
 1|Cálculo I|80||Marcus Fabius Bonnet|seg 08:00-09:40, qua 08:00-11:30
 1|Inglês Instrumental|60||Vanessa Alves|qua 18:30-22:00
 1|Lógica Matemática|80||Hudson Costa|ter 08:00-11:30, qua 14:00-15:40
@@ -133,30 +154,91 @@ const RAW=`1|Lógica de Programação|100||Walisson Ferreira|seg 14:00-17:30, te
 9|Tópicos Avançados em Banco de Dados|60||Lorena Pereira|seg 18:30-22:00|25
 9|Tópicos Avançados em Engenharia de Software|60||||22
 9|Visão Computacional|60`;
-const $=s=>document.querySelector(s),KEY='uvaflow-cc-2025';
+if(OLD){const M={},A={'Trabalho de Conclusão de Curso I':'Projeto de TCC','Trabalho de Conclusão de Curso II':'Trabalho de Conclusão de Curso (TCC)'};RAW.split('\n').forEach(l=>{const c=l.split('|');M[c[1]]=c});
+RAW=`1|Cálculo I|80
+1|Introdução a Ciências da Computação|60
+1|Inglês Instrumental|60
+1|Lógica Matemática|80
+1|Lógica de Programação|100
+2|Álgebra Linear|60
+2|Circuitos Digitais|60|3
+2|Cálculo II|80|0
+2|Laboratório de Programação|60|4
+2|Matemática Discreta|80|3
+2|Linguagem de Programação I|60|4
+3|Arquitetura de Computadores|80|6
+3|Cálculo Numérico|60|7,5,8
+3|Estrutura de Dados|100|10,8
+3|Física|80
+3|Introdução à Estatística|60
+4|Algoritmos para Grafos|60|9,13
+4|Banco de Dados I|80|13
+4|Estatística com Apoio Computacional|60|15
+4|Metodologia do Trabalho Científico|60
+4|Programação Orientada a Objetos|100|13
+4|Tecnologia da Informação|60|1
+5|Engenharia de Software|60|17
+5|Banco de Dados II|80|17,20
+5|Computação Gráfica|60|20,5
+5|Construção e Análise de Algoritmos|80|16
+6|Análise e Projeto de Sistemas|60|22
+6|Linguagens Formais e Autômatos|80|9
+6|Redes de Computadores|80|14,11
+6|Sistemas Operacionais|80|11
+7|Compiladores|80|8,27
+7|Computação e Sociedade|60
+7|Inteligência Artificial|80|3,10
+7|Sistemas Distribuídos|60|28,29
+8|Laboratório de Desenvolvimento de Software|60|26,23
+8|Trabalho de Conclusão de Curso I|60|12,23,25,32,33
+8|Administração de Sistemas e Serviços|60
+9|Trabalho de Conclusão de Curso II|60|35
+10|Contabilidade Geral|60
+10|Computação Algébrica|60|0
+10|Desenvolvimento de Jogos|60|7,24,11,14
+10|Direito e Legislação|60
+10|Empreendedorismo|60
+10|Estágio Supervisionado|60
+10|Gerenciamento de Redes de Computadores|60|28
+10|Hardware Básico|60
+10|Informática na Educação|60
+10|Introdução à Administração|60
+10|Introdução à Economia|60
+10|Introdução às Telecomunicações|60
+10|Linguagem de Programação II|60|10
+10|Linguagem de Programação III|60|50
+10|Matemática Comercial e Financeira|60
+10|Metaheurísticas|60|25
+10|Programação Linear|60|5
+10|Teoria dos Grafos|60|9
+10|Tópicos Avançados em Banco de Dados|60|23
+10|Tópicos Avançados em Engenharia de Software|60|22`.split('\n').map(l=>{const[p,n,h,r]=l.split('|'),m=M[A[n]||n]||[];return[p,n,h,'',m[4]||'',m[5]||'',r||''].join('|')}).join('\n')}
+const $=s=>document.querySelector(s),KEY=OLD?'trilha-cc-2015':'uvaflow-cc-2025';
 let S={s:{},p:{},h:{},off:null};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(OLD){S.me=false;S.v2=1}
 if(S.me===undefined){try{S.me=!!localStorage.getItem(KEY)}catch(e){S.me=false}}
 if(!S.v2){[24,25,26,31,34,35].forEach(i=>{delete S.h[i];delete S.p[i]});S.v2=1;save()}
 if(S.p[47]==='Jose Alex')delete S.p[47];
 const D=RAW.split('\n').map((l,i)=>{const[p,n,c,s,pr,h,r]=l.split('|');return{i,p:+p,n,c:+c,s:S.s[i]??((S.me&&s)||'A'),pr:S.p[i]??(pr||''),h:S.h[i]??(h||''),r:r?r.split(',').map(Number):[]}});
 const COL=['#4c7dff','#32a8ee','#22bfc4','#35c47c','#b5c832','#f29b3f','#f4685a','#ee5aa8','#9b6bf2'],ST={C:'Cursada',S:'Cursando',A:'A cursar'},DAYS=['seg','ter','qua','qui','sex'],
 CAT=[['Disciplinas obrigatórias',1200,2380],['Disciplinas optativas',60,300],['Estágio',0,0],['Disciplinas práticas',0,0],['Atividades complementares',0,100],['Atividades de extensão',0,320],['TCC',0,140]];
+if(OLD){[2560,420,0,0,100,0,120].forEach((t,k)=>CAT[k]=[CAT[k][0],0,t]);COL.splice(8,0,'#e879d6')}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const miss=d=>d.r.filter(i=>D[i].s!=='C').map(i=>D[i].n),locked=d=>d.s==='A'&&miss(d).length>0,free=d=>d.s==='A'&&d.r.every(i=>D[i].s==='C'),next=i=>D.filter(d=>d.r.includes(i)),per=p=>p===9?'Optativas':p+'º período';
+const miss=d=>d.r.filter(i=>D[i].s!=='C').map(i=>D[i].n),locked=d=>d.s==='A'&&miss(d).length>0,free=d=>d.s==='A'&&d.r.every(i=>D[i].s==='C'),next=i=>D.filter(d=>d.r.includes(i)),per=p=>p===OP?'Optativas':p+'º período';
 const times=d=>[...d.h.matchAll(/(seg|ter|qua|qui|sex)\s*(\d\d?):(\d\d)\s*[-–]\s*(\d\d?):(\d\d)/g)].map(m=>({d,day:m[1],a:+m[2]*60+ +m[3],b:+m[4]*60+ +m[5],t:`${m[2]}:${m[3]}–${m[4]}:${m[5]}`}));
-const shown=d=>d.p<9||[59,40,63,46,54,65,53,47].includes(d.i)||d.s!=='A',hit=d=>shown(d)&&(!$('#q').value||norm(d.n+' '+d.pr).includes(norm($('#q').value)));
+const NAMES=['Matemática Comercial e Financeira','Administração de Sistemas e Serviços','Redes Neurais Artificiais','Empreendedorismo','Introdução à Ciência de Dados','Tópicos Avançados em Banco de Dados','Introdução à Administração','Estágio Supervisionado'],shown=d=>d.p<OP||NAMES.includes(d.n)||d.s!=='A',hit=d=>shown(d)&&(!$('#q').value||norm(d.n+' '+d.pr).includes(norm($('#q').value)));
 const card=(d,x='',t)=>`<button class="c ${d.s} ${x}" style="--c:${COL[d.p-1]}" data-${t?'open':'pick'}="${d.i}"><b>${locked(d)?'🔒 ':''}${d.n}</b><small>${d.pr?`<span class="av">${esc(d.pr.split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join(''))}</span>${esc(d.pr)}, `:''}${d.c}h</small><time>${esc(d.h)}</time><span class="tag">${ST[d.s]}${free(d)?', liberada':''}</span></button>`;
 let tab=4,sel=null,day=Math.max(0,Math.min(4,new Date().getDay()-1)),filt=D.some(d=>d.s==='S')?'S':'L',lf='T',chain=23,edit=false;
-function off(){const was=S.me?RAW.split('\n').map((l,i)=>![17,18,19,20,22,29].includes(i)&&l.split('|')[3]==='C'):[];return CAT.map((c,k)=>{let v=S.me?c[1]:0;if(k===4||k===5)v=S.off?S.off[k][0]:c[1];else D.forEach((d,i)=>{const cat=d.p===9||i===38?1:i===31||i===37?6:0;if(cat===k)v+=((d.s==='C')-(was[i]||0))*d.c});return[Math.max(0,Math.min(c[2],v)),c[2]]})}
+function off(){const was=S.me?RAW.split('\n').map((l,i)=>![17,18,19,20,22,29].includes(i)&&l.split('|')[3]==='C'):[];return CAT.map((c,k)=>{let v=S.me?c[1]:0;if(k===4||k===5)v=S.off?S.off[k][0]:c[1];else D.forEach((d,i)=>{const cat=d.p===OP||(!OLD&&i===38)?1:/Trabalho de Conclusão|Projeto de TCC/.test(d.n)?6:0;if(cat===k)v+=((d.s==='C')-(was[i]||0))*d.c});return[Math.max(0,Math.min(c[2],v)),c[2]]})}
 function head(anim){const o=off(),done=o.reduce((a,c)=>a+c[0],0),tot=o.reduce((a,c)=>a+c[1],0),pc=tot?Math.round(done/tot*100):0,L=2*Math.PI*56;
-const cells=D.filter(d=>d.p<9&&d.i!==38).map(d=>`<button class="cell ${d.s!=='A'?'on':''} ${free(d)?'free':''}" style="--c:${COL[d.p-1]}" data-open="${d.i}" title="${d.n}" aria-label="${d.n}, ${ST[d.s]}"></button>`).join('')+Array.from({length:o[1][1]/60},(_,k)=>`<button class="cell opt ${k<Math.floor(o[1][0]/60)?'on':''}" style="--c:${COL[8]}" data-opts aria-label="Optativa ${k+1}">+</button>`).join('');
+const cells=D.filter(d=>d.p<OP&&(OLD||d.i!==38)).map(d=>`<button class="cell ${d.s!=='A'?'on':''} ${free(d)?'free':''}" style="--c:${COL[d.p-1]}" data-open="${d.i}" title="${d.n}" aria-label="${d.n}, ${ST[d.s]}"></button>`).join('')+Array.from({length:o[1][1]/60},(_,k)=>`<button class="cell opt ${k<Math.floor(o[1][0]/60)?'on':''}" style="--c:${COL[OP-1]}" data-opts aria-label="Optativa ${k+1}">+</button>`).join('');
 const bot=`<svg class="bot" viewBox="0 0 300 305" role="button" tabindex="0" aria-label="Robô Bit: toque para ouvir uma dica"><ellipse class="shadow" cx="150" cy="292" rx="70" ry="9" fill="#0006"/><g class="float"><path d="M150 52V24" stroke="#8aa4c0" stroke-width="7"/><rect class="led" x="138" y="6" width="24" height="22" rx="5" fill="#ffc24b"/>
 <rect x="55" y="48" width="190" height="135" rx="26" fill="#ffc24b"/><rect x="72" y="64" width="156" height="103" rx="14" fill="#06202b"/><g id="eyes" fill="#4ff0c8"><rect class="blink" x="103" y="91" width="24" height="30" rx="5"/><rect class="blink" x="173" y="91" width="24" height="30" rx="5"/></g><path d="M124 138h10v9h32v-9h10" stroke="#4ff0c8" stroke-width="6" fill="none"/>
 <rect x="128" y="183" width="44" height="12" fill="#8aa4c0"/><rect x="92" y="194" width="116" height="66" rx="12" fill="#e59b24"/><text x="150" y="235" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#06202b">&lt;/&gt;</text>
 <path d="M92 210Q55 220 62 250" stroke="#8aa4c0" stroke-width="12" fill="none" stroke-linecap="round"/><path class="wave" d="M208 210Q248 205 252 168" stroke="#8aa4c0" stroke-width="12" fill="none" stroke-linecap="round"/><rect x="80" y="258" width="140" height="26" rx="13" fill="#38516f"/><path d="M96 271h108" stroke="#93aac6" stroke-width="8" stroke-dasharray="8 12"/></g></svg>`;
-$('#hero').innerHTML=`<div><h1>Trilha CC</h1><div>Ciência da Computação, Sobral (CIDAO)<br><small>Fluxo 2025.1 – Resolução nº 08/024 CEPE</small></div><div class="big">${pc}%</div><div>do curso concluído</div><div class="st"><div><b>${done}h</b>cursadas</div><div><b>${tot-done}h</b>a cursar</div><div><b>${D.filter(d=>free(d)&&shown(d)).length}</b>liberadas</div></div></div><div class="stage"><div class="say" id="say" aria-live="polite">Oi, eu sou o Bit. Toque em mim!</div><br>${bot}<div class="mem">${cells}</div><small>Cada bloco é uma disciplina. Os blocos com + são as optativas (300h): toque para escolher.</small></div>`;
+$('#hero').innerHTML=`<div><h1>Trilha CC</h1><div>Ciência da Computação, Sobral (CIDAO)<br><small>${OLD?'Fluxo antigo – Resolução nº 09/2015 CEPE':'Fluxo 2025.1 – Resolução nº 08/024 CEPE'}</small><div class="chips"><button class="${OLD?'':'on'}" data-flow="novo">Fluxo novo</button><button class="${OLD?'on':''}" data-flow="antigo">Fluxo antigo</button></div></div><div class="big">${pc}%</div><div>do curso concluído</div><div class="st"><div><b>${done}h</b>cursadas</div><div><b>${tot-done}h</b>a cursar</div><div><b>${D.filter(d=>free(d)&&shown(d)).length}</b>liberadas</div></div></div><div class="stage"><div class="say" id="say" aria-live="polite">Oi, eu sou o Bit. Toque em mim!</div><br>${bot}<div class="mem">${cells}</div><small>Cada bloco é uma disciplina. Os blocos com + são as optativas (${CAT[1][2]}h): toque para escolher.</small></div>`;
 $('#off').innerHTML=`<h2>Andamento ${S.me?'oficial ':''}do curso</h2><p><b>${done}h de ${tot}h (${pc}%)</b>, faltam ${tot-done}h. <small>${S.me?'Sistema Acadêmico até o semestre anterior, somado às disciplinas cursadas de 2026.2 em diante.':'Marque suas disciplinas como cursadas para ver seu progresso.'}</small></p><div class="cats">${CAT.map((c,i)=>`<div style="--c:${COL[i]}"><small><span>${c[0]}</span><b>${o[i][0]}/${o[i][1]}h</b></small><div class="bar"><i style="width:${o[i][1]?Math.min(100,o[i][0]/o[i][1]*100):0}%"></i></div>${edit&&(i===4||i===5)?`<input type="number" min="0" data-off="${i}" value="${o[i][0]}" aria-label="Horas cursadas: ${c[0]}">`:`<small>faltam ${Math.max(0,o[i][1]-o[i][0])}h</small>`}</div>`).join('')}</div><div class="chips"><button data-ed>${edit?'Salvar horas':'Atualizar extensão e complementares'}</button></div>`}
 const chips=(list,cur,k)=>`<div class="chips">${list.map(([v,t])=>`<button class="${v==cur?'on':''}" data-${k}="${v}">${t}</button>`).join('')}</div>`;
 function walk(i,f,set=new Set){f(i).forEach(j=>{set.add(j);walk(j,f,set)});return set}
@@ -169,42 +251,123 @@ const pairs=(l,d)=>(d?l.map(o=>[d,o]):l.flatMap((a,i)=>l.slice(i+1).map(b=>[a,b]
 const short=n=>{const w=n.split(' ').filter(w=>w.length>2||/^I+$/.test(w));return w.length>1?w.map(w=>/^I+$/.test(w)?' '+w:w[0].toUpperCase()).join(''):n.slice(0,6)};
 const seg=d=>`<div class="seg" role="group" aria-label="Status de ${d.n}">${[['A','○ A cursar'],['S','▶ Cursando'],['C','✓ Cursada']].map(([v,t])=>{const l=v==='S'&&locked(d);return`<button class="${d.s===v?'on '+v:''}" aria-pressed="${d.s===v}" data-st="${v}" data-i="${d.i}" ${l?'disabled':''}>${l?'🔒 Cursando':t}</button>`}).join('')}</div>`;
 S.m.forEach(i=>{if(D[i].s==='A'&&free(D[i]))D[i].s=S.s[i]='S'});S.m=[];save();
+S.n=S.n||{};S.ev=S.ev||[];const OF=`01-02..31|Férias coletivas dos docentes
+01-28|Outorga de grau 2026.2 (Sobral)
+02-08..10|Recesso de Carnaval|f
+02-17|Matrícula de veteranos 2027.1 (CCET)|m
+02-20|Matrícula de veteranos 2027.1 (todos os centros)|m
+02-22|Início do semestre 2027.1|m
+02-22|Abrem: aproveitamento de estudos e atividades complementares|m
+03-01..05|Reajuste de matrícula|m
+03-03|Matrícula de retardatários|m
+03-19|Feriado de São José|f
+03-20|Último dia: aproveitamento de estudos|m
+03-25|Feriado: Data Magna|f
+03-26|Feriado: Sexta-feira Santa|f
+03-27|Recesso: Sábado Santo|f
+04-12..16|Trancamento de disciplinas|m
+04-21|Feriado: Tiradentes|f
+05-01|Feriado: Dia do Trabalhador|f
+05-24..28|Solicitar análise das atividades complementares|m
+05-27|Feriado: Corpus Christi|f
+06-07|Abre o pedido de outorga de grau|m
+06-26|Fim do semestre 2027.1|m
+06-26|Último dia: comprovantes de complementares e outorga|m
+07-03|Prazo dos professores para lançar notas
+07-05|Feriado: aniversário de Sobral|f
+07-26|Matrícula de veteranos 2027.2 (CCET)|m
+07-29..30|Matrícula de veteranos 2027.2 (todos os centros)|m
+08-02|Início do semestre 2027.2|m
+08-02|Abrem: aproveitamento de estudos e atividades complementares|m
+08-09..13|Reajuste de matrícula|m
+08-11|Dia do Estudante
+08-12|Matrícula de retardatários|m
+08-25..27|Outorga de grau 2027.1 (Sede)
+08-27|Último dia: aproveitamento de estudos|m
+09-07|Feriado: Independência|f
+09-20..24|Trancamento de disciplinas|m
+10-12|Feriado: Nossa Senhora Aparecida|f
+10-18..22|IV Semana Acadêmica da UVA (Sobral)
+10-19|Dia do Cientista da Computação
+10-28|Recesso: Dia do Servidor Público|f
+11-01..05|Solicitar análise das atividades complementares|m
+11-02|Feriado: Finados|f
+11-15|Feriado: Proclamação da República|f
+11-16|Abre o pedido de outorga de grau|m
+11-20|Feriado: Consciência Negra|f
+12-08|Feriado: Imaculada Conceição|f
+12-11|Fim do semestre 2027.2 e últimos prazos do aluno|m
+12-18|Prazo dos professores para lançar notas
+12-24..31|Recesso natalino|f`.split('\n').map(l=>{const[r,t,k]=l.split('|'),[m,d]=r.split('-'),[a,b]=d.split('..');return{d:`2027-${m}-${a}`,f:b&&`2027-${m}-${b}`,t,k:k||'o'}});
+const hoje=()=>new Date().toLocaleDateString('sv'),prox=()=>OF.find(e=>(e.f||e.d)>=hoje()&&e.k==='m');
+let mes=(()=>{const e=prox();if(!e)return 0;const n=new Date();return Math.max(0,(+e.d.slice(0,4)-n.getFullYear())*12+ +e.d.slice(5,7)-1-n.getMonth())})();
+const br=d=>d.split('-').reverse().join('/');
+function ira(){const g=D.filter(d=>d.s==='C'&&S.n[d.i]!=null),cs=g.reduce((a,d)=>a+d.c,0)+S.rf.reduce((a,i)=>a+D[i].c,0);return cs?(g.reduce((a,d)=>a+S.n[d.i]*d.c,0)/cs).toFixed(2).replace('.',','):'–'}
+S.rf=S.rf||[];
+document.addEventListener('change',e=>{if(e.target.id==='rf'&&e.target.value!==''){S.rf.push(+e.target.value);save();go()}});
+document.addEventListener('change',e=>{const i=e.target.dataset?.n;if(i===undefined)return;const v=e.target.value;if(v==='')delete S.n[i];else S.n[i]=Math.max(0,Math.min(10,+v));save();$('#ira').textContent=ira()});
+let novo=-1,tm;
+function toast(m,i,ok){const t=$('#toast');t.textContent=m;t.className=ok?'ok on':'no on';clearTimeout(tm);tm=setTimeout(()=>t.className='',ok?1800:4500);if(!ok){navigator.vibrate?.(120);const r=document.querySelector(`[data-tg="${i}"]`);if(r){r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake')}}}
+function bloqueio(i){const d=D[i];if(locked(d))return`🔒 Bloqueada: falta cursar ${miss(d).join(', ')}`;const x=pairs(D.filter(o=>o!==d&&o.s==='S'),d);return x.length?`⛔ ${d.n} bloqueada por choque de horário com ${x.join('; ')}`:''}
+function info(i){const d=D[i],b=$('#dlg');b.dataset.v='';b.innerHTML=`<button class="x" data-close aria-label="Fechar">✕</button><h2>${d.n}</h2><p><b>Professor:</b> ${esc(d.pr)||'a definir'}</p>${times(d).map(t=>`<span class="hora"><b>${t.day}</b> ${t.t}</span>`).join('')}<p><small>${esc(d.h)||'Sem horário cadastrado'}</small></p>`;if(!b.open)b.showModal()}
+function exportar(){const mine=D.filter(d=>d.s==='S');if(!mine.length)return toast('Coloque ao menos uma disciplina na grade.',-1);
+const c=document.createElement('canvas'),W=1080;c.width=W;c.height=1160+mine.length*96;const g=c.getContext('2d'),tx=(t,x,y,sz,cor,w)=>{g.fillStyle=cor;g.font=`${sz>20?700:600} ${sz}px sans-serif`;g.fillText(t,x,y,w)};
+g.fillStyle='#07111f';g.fillRect(0,0,W,c.height);tx('Trilha CC: minha grade',40,70,46,'#ecf7ff');tx(`${mine.reduce((a,d)=>a+d.c,0)}h no semestre, ${mine.length} disciplina(s)`,40,115,28,'#4ff0c8');
+const Y=m=>200+(m-420)*.99,cw=196;for(let h=7;h<=22;h++){g.fillStyle='#ffffff22';g.fillRect(80,Y(h*60),980,1);tx(h+'h',28,Y(h*60)+7,20,'#93aac6')}
+DAYS.forEach((day,k)=>{const x=80+k*cw;tx(day.toUpperCase(),x+70,175,24,'#ecf7ff');mine.flatMap(times).filter(t=>t.day===day).forEach(t=>{g.fillStyle=COL[t.d.p-1];g.fillRect(x+4,Y(t.a),cw-8,(t.b-t.a)*.99);tx(short(t.d.n),x+12,Y(t.a)+28,24,'#07111f',cw-24);tx(t.t,x+12,Y(t.a)+52,18,'#07111f',cw-24)})});
+mine.forEach((d,i)=>{const y=1150+i*96;g.fillStyle=COL[d.p-1];g.fillRect(40,y-30,10,70);tx(d.n,66,y,28,'#ecf7ff',970);tx(`${d.pr||'Professor a definir'} | ${d.h||'sem horário'}`,66,y+32,20,'#93aac6',970)});
+c.toBlob(salvar,'image/png')}
+async function salvar(blob){const nome='minha-grade.png',falha=()=>toast('Não deu para salvar aqui. Tire um print da grade.',-1);
+if(window.claude?.use){const dl=await claude.use('downloads');if(!dl)return falha();try{await dl.save({filename:nome,data:blob})}catch(e){if(e.code!=='declined')falha()}return}
+const f=new File([blob],nome,{type:'image/png'});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove()}
 function view(){let h='';
 if(tab===0){const rel=sel===null?null:new Set([sel,...walk(sel,up),...walk(sel,down)]);
-h=(sel===null?'<p>Toque numa disciplina para ver a cadeia dela.</p>':`<div class="chips"><button class="on" data-open="${sel}">Ver detalhes de ${D[sel].n}</button><button data-clear>Limpar destaque</button></div>`)+chips([['all','Todas as disciplinas'],['rest','Só o que falta']],S.only?'rest':'all','only')+'<div class="flow">'+COL.map((c,k)=>{const all=D.filter(d=>d.p===k+1);const done=k<8&&all.every(d=>d.s==='C');return`<div class="col ${done?'done':''}" style="--c:${c}"><h2>${per(k+1)}${done?'<span class="fim">✓ Concluído</span>':''}</h2><div class="bar"><i style="width:${all.filter(d=>d.s==='C').length/all.length*100}%"></i></div>${all.filter(d=>hit(d)&&(!S.only||d.s!=='C')).map(d=>card(d,rel?(d.i===sel?'sel':rel.has(d.i)?'':'dim'):'')).join('')}</div>`}).join('')+'</div>'}
-if(tab===1){const mine=D.filter(d=>d.s==='S'||(S.m.includes(d.i)&&free(d))),all=mine.flatMap(times),bad=pairs(mine);
-const list=D.filter(d=>hit(d)&&d.h&&(mf==='C'?d.s==='C':d.s==='S'||(d.s==='A'&&(mf==='A'||free(d))))).sort((a,b)=>(b.s==='S')-(a.s==='S')||a.p-b.p),noh=D.filter(d=>d.s==='A'&&free(d)&&!d.h&&shown(d));
-const now=new Date,n=now.getDay(),m=now.getHours()*60+now.getMinutes(),nx=all.map(x=>{let w=(DAYS.indexOf(x.day)+1-n+7)%7;if(!w&&x.a<=m)w=7;return[w*1440+x.a,x]}).sort((a,b)=>a[0]-b[0])[0];
+h=(sel===null?'<p>Toque numa disciplina para ver a cadeia dela.</p>':`<div class="chips"><button class="on" data-open="${sel}">Ver detalhes de ${D[sel].n}</button><button data-clear>Limpar destaque</button></div>`)+chips([['all','Todas as disciplinas'],['rest','Só o que falta']],S.only?'rest':'all','only')+'<div class="flow">'+COL.map((c,k)=>{const all=D.filter(d=>d.p===k+1);const done=k<OP-1&&all.every(d=>d.s==='C');return`<div class="col ${done?'done':''}" style="--c:${c}"><h2>${per(k+1)}${done?'<span class="fim">✓ Concluído</span>':''}</h2><div class="bar"><i style="width:${all.filter(d=>d.s==='C').length/all.length*100}%"></i></div>${all.filter(d=>hit(d)&&(!S.only||d.s!=='C')).map(d=>card(d,rel?(d.i===sel?'sel':rel.has(d.i)?'':'dim'):'')).join('')}${OLD?'<button class="c" data-opts><b>+ Optativa, 60h</b></button>'.repeat({5:1,6:1,7:1,8:2,9:2}[k+1]||0):''}</div>`}).join('')+'</div>'}
+if(tab===1){const mine=D.filter(d=>d.s==='S'),all=mine.flatMap(times),bad=pairs(mine),list=D.filter(d=>shown(d)&&d.s!=='C'),n=new Date().getDay();
 const cols=DAYS.map((t,k)=>{const ends=[],ev=all.filter(x=>x.day===t).sort((a,b)=>a.a-b.a).map(x=>{let l=ends.findIndex(e=>e<=x.a);if(l<0)l=ends.length;ends[l]=x.b;return[x,l]});
-return`<div class="tc ${k===n-1?'today':''}"><h2>${t}</h2><div class="track">${ev.map(([x,l])=>{const red=all.some(y=>y.d!==x.d&&y.day===t&&x.a<y.b&&y.a<x.b);return`<button class="ev ${red?'red':''}" style="--c:${COL[x.d.p-1]};top:${(x.a-420)/9}%;height:${(x.b-x.a)/9}%;left:${l*100/ends.length}%;width:${100/ends.length}%" data-open="${x.d.i}" title="${x.d.n}, ${x.t}">${red?'⚠ ':''}${short(x.d.n)}</button>`}).join('')}</div></div>`}).join('');
-h=`<h2>Monte sua grade</h2><p>${mine.length} disciplinas, ${mine.reduce((a,d)=>a+d.c,0)}h.${nx?` Próxima aula: <b>${nx[1].d.n}</b>, ${nx[1].day} ${nx[1].t}.`:' Marque disciplinas como Cursando abaixo.'}</p>
-<div class="alert ${bad.length?'no':'ok'}" role="status">${bad.length?`<b>⚠ ${bad.length} choque(s) na sua grade</b>${bad.map(t=>`<div>${t}</div>`).join('')}`:'<b>✓ Nenhum choque na sua grade</b>'}</div>
-<div class="time"><div class="hrs">${[8,10,12,14,16,18,20,22].map(v=>`<span style="top:${(v*60-420)/9}%">${v}h</span>`).join('')}</div>${cols}</div>
-${chips([['L','Só liberadas'],['A','Todas a cursar'],['C','Cursadas']],mf,'mf')}<div class="grid">${list.map(d=>{const on=mine.includes(d),x=pairs(mine.filter(o=>o!==d),d),other=list.filter(o=>o!==d&&clashes(d,o).length);
-return`<div class="c ${x.length?'warn':''}" style="--c:${COL[d.p-1]}"><b>${locked(d)?'🔒 ':''}${d.n}</b><time>${esc(d.h)}</time><small class="${x.length?'no':'ok'}">${x.length?`⚠ ${on?'Choca':'Se pegar, vai chocar'} com:<br>${x.join('<br>')}`:on?'✓ Na grade, sem choque':locked(d)?'':'✓ Cabe na sua grade'}</small>${locked(d)?`<small class="no">🔒 Falta cursar: ${miss(d).join(', ')}</small>`:''}${other.length?`<details><summary>Choca com ${other.length} desta lista</summary><small>${other.map(o=>`${o.n} (${clashes(d,o).join(', ')})`).join('<br>')}</small></details>`:''}${seg(d)}</div>`}).join('')||'Nada encontrado.'}</div>${noh.length?`<p><small>Liberadas sem horário cadastrado: ${noh.map(d=>d.n).join(', ')}.</small></p>`:''}`}
+return`<div class="tc ${k===n-1?'today':''}"><h2>${t}</h2><div class="track">${ev.map(([x,l])=>{const red=all.some(y=>y.d!==x.d&&y.day===t&&x.a<y.b&&y.a<x.b);return`<button class="ev ${red?'red':''} ${x.d.i===novo?'novo':''}" style="--c:${COL[x.d.p-1]};top:${(x.a-420)/9}%;height:${(x.b-x.a)/9}%;left:${l*100/ends.length}%;width:${100/ends.length}%" data-open="${x.d.i}" title="${x.d.n}, ${x.t}">${red?'⚠ ':''}${short(x.d.n)}</button>`}).join('')}</div></div>`}).join('');
+h=`<h2>Meu cronograma</h2><div class="horas"><b>${mine.reduce((a,d)=>a+d.c,0)}h</b><span>no semestre, ${mine.length} disciplina(s)</span></div><div class="chips"><button class="on" data-exp>⬇ Exportar grade</button></div><div class="alert ${bad.length?'no':'ok'}" role="status">${bad.length?`<b>⚠ ${bad.length} choque(s)</b>${bad.map(t=>`<div>${t}</div>`).join('')}`:`<b>✓ ${mine.length} disciplinas, sem choque</b>`}</div><div class="time"><div class="hrs">${[8,10,12,14,16,18,20,22].map(v=>`<span style="top:${(v*60-420)/9}%">${v}h</span>`).join('')}</div>${cols}</div>`+[...new Set(list.map(d=>d.p))].sort((a,b)=>a-b).map(p=>`<div class="ph"><h2>${per(p)}</h2>${p<OP?`<button data-per="${p}" aria-label="Marcar ${per(p)} como cursado">✓✓</button>`:''}</div>${list.filter(d=>d.p===p).map(d=>{const x=mine.filter(o=>o!==d&&clashes(d,o).length),f=miss(d).length;return`<div class="linha"><button class="row ${d.s==='S'?'na':x.length||locked(d)?'travada':''}" style="--c:${COL[p-1]}" data-tg="${d.i}" aria-pressed="${d.s==='S'}">${d.n}<small>${esc(d.pr)||'Professor a definir'}${d.h?', '+esc(d.h):''}</small>${locked(d)?`<small class="no">ⓘ Falta ${f} pré-requisito${f>1?'s':''}</small>`:x.length?`<small class="no">⛔ Choque de horário com ${x.map(o=>o.n).join(', ')}</small>`:d.s==='S'?'<small class="ok">✓ Na grade. Toque para tirar</small>':'<small>Toque para colocar na grade</small>'}</button><button class="info" data-open="${d.i}" aria-label="Detalhes de ${d.n}">ⓘ</button></div>`}).join('')}`).join('')}
 if(tab===2){const l=D.filter(d=>hit(d)&&(lf==='T'||(lf==='L'?free(d):d.s===lf)));h=chips([['T','Todas'],['C','Cursadas'],['S','Cursando'],['A','A cursar'],['L','Liberadas']],lf,'lf')+`<p>${l.length} disciplinas</p><div class="grid">${l.map(d=>`<div>${card(d,'',1)}${seg(d)}</div>`).join('')||'Nada encontrado. Tente outro nome ou filtro.'}</div>`}
 if(tab===3){const g={};D.filter(hit).forEach(d=>(g[d.pr||'Sem professor definido']??=[]).push(d));
 const names=Object.keys(g).sort((a,b)=>(a.startsWith('Sem ')-b.startsWith('Sem '))||a.localeCompare(b,'pt'));
 h=`<h2>Professores</h2><p>Busque pelo nome do professor ou da matéria.</p><div class="grid">${names.map(n=>`<div class="box"><h2>${esc(n)}</h2><small>${g[n].length} disciplina(s)</small>${g[n].map(d=>`<button class="c prof ${d.s}" style="--c:${COL[d.p-1]}" data-open="${d.i}"><b>${locked(d)?'🔒 ':''}${d.n}</b><small>${per(d.p)}</small><span class="tag">${d.s==='C'?'✓ ':d.s==='S'?'▶ ':''}${ST[d.s]}</span><time>${esc(d.h)}</time></button>`).join('')}</div>`).join('')||'Nada encontrado. Tente outro nome.'}</div>`}
+if(tab===5){const l=D.filter(d=>d.s==='C');h=`<h2>Controle de IRA</h2><div class="box"><div class="big" id="ira">${ira()}</div><small>Resolução 14/2011-CEPE: soma de (média final × carga válida) ÷ soma da carga solicitada. Disciplinas em andamento não entram. Confira com o seu histórico.</small></div><h2>Médias finais</h2>${l.map(d=>`<label class="row nota" style="--c:${COL[d.p-1]}"><span>${d.n}<small>${d.c}h</small></span><input type="number" min="0" max="10" step="0.1" inputmode="decimal" data-n="${d.i}" value="${S.n[d.i]??''}" placeholder="média"></label>`).join('')||'<p>Marque disciplinas como cursadas para lançar as médias.</p>'}<div class="box"><h2>Reprovações</h2><p><small>Cada uma soma a carga solicitada, com carga válida zero.</small></p><select id="rf" aria-label="Adicionar reprovação"><option value="">Adicionar reprovação…</option>${D.filter(shown).map(d=>`<option value="${d.i}">${d.n}</option>`).join('')}</select>${S.rf.map((i,k)=>`<div class="row nota" style="--c:#ff5470"><span>${D[i].n}<small>${D[i].c}h</small></span><button data-unrf="${k}" aria-label="Apagar">✕</button></div>`).join('')}</div>`}
+if(tab===6){const now=new Date,m=new Date(now.getFullYear(),now.getMonth()+mes,1),y=m.getFullYear(),mo=m.getMonth(),iso=k=>`${y}-${String(mo+1).padStart(2,'0')}-${String(k).padStart(2,'0')}`,nd=new Date(y,mo+1,0).getDate(),ev=[...OF,...S.ev.map((e,i)=>({...e,i}))].filter(e=>e.d.startsWith(iso(1).slice(0,7))).sort((a,b)=>a.d.localeCompare(b.d));
+h=`<h2>Calendário: ${m.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</h2>${prox()?`<div class="alert ok"><b>Próximo:</b> ${prox().t}, ${br(prox().d)}</div>`:''}<div class="chips"><button data-mv="-1">‹ Anterior</button><button data-mv="0">Hoje</button><button data-mv="1">Próximo ›</button></div><div class="cal">${['D','S','T','Q','Q','S','S'].map(t=>`<b>${t}</b>`).join('')}${'<span></span>'.repeat(m.getDay())}${Array.from({length:nd},(_,k)=>`<button data-dia="${iso(k+1)}" class="${ev.some(e=>e.d<=iso(k+1)&&iso(k+1)<=(e.f||e.d))?ev.some(e=>e.k==='f'&&e.d<=iso(k+1)&&iso(k+1)<=(e.f||e.d))?'tem fer':'tem':''} ${mes===0&&k+1===now.getDate()?'hj':''}">${k+1}</button>`).join('')}</div>${ev.map(e=>`<div class="row nota" style="--c:${e.i!=null?'#9b6bf2':e.k==='f'?'#ff5470':e.k==='m'?'#ffc24b':'#4ff0c8'}"><span>${esc(e.t)}<small>${e.f?e.d.slice(8)+' a '+br(e.f):br(e.d)}</small></span>${e.i!=null?`<button data-del="${e.i}" aria-label="Apagar">✕</button>`:''}</div>`).join('')||'<p>Nenhuma data neste mês.</p>'}<p><small>Datas oficiais: Resolução 21/2026-CEPE. Podem mudar; confira no site da UVA.</small></p><div class="box"><h2>Anotar data</h2><input type="date" id="ed" aria-label="Data"><input id="et" placeholder="Prova, matrícula, entrega…" aria-label="Evento"><div class="chips"><button class="on" data-add>Adicionar</button></div></div>`}
 $('#view').innerHTML=h}
 function wires(){const f=$('.flow');if(!f||sel===null)return;const rel=new Set([sel,...walk(sel,up),...walk(sel,down)]),el=i=>f.querySelector(`[data-pick="${i}"]`);
 const l=[...rel].flatMap(i=>D[i].r.filter(r=>rel.has(r)&&el(r)&&el(i)).map(r=>{const a=el(r),b=el(i),x=a.offsetLeft+a.offsetWidth,y=a.offsetTop+a.offsetHeight/2,X=b.offsetLeft,Y=b.offsetTop+b.offsetHeight/2;return`<path stroke="${COL[D[i].p-1]}" d="M${x} ${y}C${x+50} ${y} ${X-50} ${Y} ${X} ${Y}"/>`})).join('');
 f.insertAdjacentHTML('beforeend',`<svg class="wires" width="${f.scrollWidth}" height="${f.scrollHeight}">${l}</svg>`)}
 function go(anim){const v=$('#view');view();if(anim){v.classList.remove('view');void v.offsetWidth;v.classList.add('view')}
-wires();$('#tabs i').style.transform=`translateX(${[1,2,3,4,0][tab]*100}%)`;$('#hero').hidden=$('#off').hidden=tab!==4;$('#q').hidden=tab!==2&&tab!==3;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',+b.dataset.tab===tab))}
-function opts(){const b=$('#dlg');b.dataset.v='opts';b.innerHTML=`<h2>Optativas ofertadas</h2><p>Você precisa de 300h. Já tem ${off()[1][0]}h.</p>${[59,40,63,46,54,65,53,47].map(i=>`<p><b>${locked(D[i])?'🔒 ':''}${D[i].n}</b><br><small>${esc(D[i].h)||'Horário ainda não informado'}</small></p>${seg(D[i])}`).join('')}<div class="chips"><button data-close>Fechar</button></div>`;if(!b.open)b.showModal()}
-function open(i){$('#dlg').dataset.v='';const d=D[i],names=a=>a.map(x=>x.n).join(', ')||'nenhum';$('#dlg').innerHTML=`<h2>${d.n}</h2><p>${per(d.p)}, ${d.c}h, ${d.p===9?'optativa':i===38?'eletiva':'obrigatória'}</p><p><b>Pré-requisitos:</b> ${names(d.r.map(j=>D[j]))}<br><b>Destrava:</b> ${names(next(i))}</p>${seg(d)}<label>Professor<input id="ep" value="${esc(d.pr)}"></label><label>Horários (ex.: seg 14:00-17:30, qua 08:00-09:40)<input id="eh" value="${esc(d.h)}"></label><div class="chips"><button class="on" data-save="${i}">Salvar disciplina</button><button data-close>Fechar</button></div>`;$('#dlg').showModal()}
-$('#tabs').insertAdjacentHTML('beforeend',[[4,'Início'],[0,'Fluxo'],[1,'Horários'],[2,'Lista'],[3,'Professores']].map(([i,t])=>`<button data-tab="${i}">${t}</button>`).join(''));
+wires();$('#fab').innerHTML=icon(tab);$('#tabs i').style.transform=`translateX(${[1,2,3,4,0][tab]*100}%)`;$('#hero').hidden=$('#off').hidden=tab!==4;$('#q').hidden=tab!==2&&tab!==3;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',+b.dataset.tab===tab))}
+function opts(){const b=$('#dlg');b.dataset.v='opts';b.innerHTML=`<h2>Optativas ofertadas</h2><p>Você precisa de ${CAT[1][2]}h. Já tem ${off()[1][0]}h.</p>${D.filter(d=>d.p===OP&&NAMES.includes(d.n)).map(d=>d.i).map(i=>`<p><b>${locked(D[i])?'🔒 ':''}${D[i].n}</b><br><small>${esc(D[i].h)||'Horário ainda não informado'}</small></p>${seg(D[i])}`).join('')}<div class="chips"><button data-close>Fechar</button></div>`;if(!b.open)b.showModal()}
+function open(i){const d=D[i],b=$('#dlg'),x=pairs(D.filter(o=>o!==d&&o.s==='S'),d),names=a=>a.map(o=>o.n).join(', ')||'nenhum';b.dataset.v='';
+b.innerHTML=`<button class="x" data-close aria-label="Fechar">✕</button><h2>${d.n}</h2><p>${per(d.p)}, ${d.c}h</p><button class="sw ${d.s==='C'?'on':''}" role="switch" aria-checked="${d.s==='C'}" data-st="${d.s==='C'?'A':'C'}" data-i="${i}"><span><b>Já cursada</b><small>Libera os pré-requisitos das próximas.</small></span><i></i></button><div class="box"><h2>Turma</h2><p>${esc(d.pr)||'Professor não informado'}</p>${times(d).map(t=>`<span class="hora"><b>${t.day}</b> ${t.t}</span>`).join('')||'<small>Sem horário cadastrado</small>'}<p><small>${esc(d.h)}</small></p>${locked(d)?`<p class="no">🔒 Falta cursar: ${miss(d).join(', ')}</p>`:''}${x.length&&d.s!=='C'?`<p class="no">⚠ Choca com ${x.join('; ')}</p>`:''}${d.s==='C'?'':`<button class="mais" data-st="${d.s==='S'?'A':'S'}" data-i="${i}" ${locked(d)?'disabled':''}>${d.s==='S'?'− Tirar da grade':'+ Adicionar à grade'}</button>`}</div><p><small><b>Pré-requisitos:</b> ${names(d.r.map(j=>D[j]))}<br><b>Destrava:</b> ${names(next(i))}</small></p><details><summary>Editar professor e horário</summary><label>Professor<input id="ep" value="${esc(d.pr)}"></label><label>Horários<input id="eh" value="${esc(d.h)}"></label><div class="chips"><button class="on" data-save="${i}">Salvar</button></div></details>`;if(!b.open)b.showModal()}
+const ICO=['M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z','M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4','M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01','M2 9l10-5 10 5-10 5zM6 11v5q6 4 12 0v-5','M3 11l9-8 9 8M5 10v10h14V10','M4 17l6-6 4 4 6-8M15 7h5v5','M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01'],icon=i=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg>`;
+$('.nav').insertAdjacentHTML('beforeend','<div id="toast" role="alert"></div><button id="fab" aria-label="Abrir menu" aria-expanded="false"></button>');
+document.addEventListener('click',e=>{const n=$('.nav'),o=!!e.target.closest('#fab')&&!n.classList.contains('open');n.classList.toggle('open',o);$('#fab').setAttribute('aria-expanded',o)});
+$('#tabs').insertAdjacentHTML('beforeend',[[4,'Início'],[0,'Fluxo'],[1,'Horários'],[2,'Lista'],[3,'Professores'],[6,'Calendário']].map(([i,t])=>`<button data-tab="${i}">${icon(i)}<span>${t}</span></button>`).join(''));
 document.addEventListener('click',e=>{const b=e.target.closest('button,.cell');if(!b)return;const k=b.dataset;
 if('tab'in k){tab=+k.tab;$('#q').value='';go(1);scrollTo(0,0)}else if('pick'in k){const x=$('.flow').scrollLeft;sel=+k.pick;go();$('.flow').scrollLeft=x}
-else if('clear'in k){sel=null;go()}else if('open'in k)open(+k.open)
+else if('clear'in k){sel=null;go()}else if('exp'in k)exportar()
+else if('open'in k)tab===1?info(+k.open):open(+k.open)
 else if('filt'in k){filt=isNaN(k.filt)?k.filt:+k.filt;go()}else if('day'in k){day=+k.day;go(1)}else if('lf'in k){lf=k.lf;go()}
+else if('tg'in k){const i=+k.tg,d=D[i],y=scrollY,sai=d.s==='S',b=sai?'':bloqueio(i);if(b)toast(b,i);else{d.s=S.s[i]=sai?'A':'S';novo=sai?-1:i;save();head();go();scrollTo(0,y);toast(sai?`${d.n} saiu da grade`:`✓ ${d.n} entrou na grade`,i,true)}}
+else if('st'in k&&k.st==='S'&&bloqueio(+k.i)){if($('#dlg').open)$('#dlg').close();toast(bloqueio(+k.i),+k.i)}
 else if('st'in k){const i=+k.i,d=D[i],v=k.st,y=scrollY,modal=$('#dlg').open;d.s=S.s[i]=v;save();if(modal)$('#dlg').close();head();go();scrollTo(0,y);
 const x=v==='S'?pairs(D.filter(o=>o!==d&&o.s==='S'),d):[];
 if(x.length){$('#dlg').innerHTML=`<h2 class="no">⚠ Alerta de choque</h2><p><b>${d.n}</b> choca com:</p><p>${x.join('<br>')}</p><div class="chips"><button class="on" data-st="A" data-i="${i}" data-x>Voltar para A cursar</button><button data-close>Manter mesmo assim</button></div>`;$('#dlg').showModal()}
 else if(modal&&!('x'in k))$('#dlg').dataset.v==='opts'?opts():open(i)}
 else if('opts'in k)opts()
 else if('me'in k){S.me=true;S.s={};const L=RAW.split('\n');D.forEach((d,i)=>d.s=L[i].split('|')[3]||'A');save();head();go()}
+else if('flow'in k){try{localStorage.setItem('trilha-fluxo',k.flow)}catch(e){}location.reload()}
+else if('unrf'in k){S.rf.splice(+k.unrf,1);save();go()}
+else if('mv'in k){mes=+k.mv?mes+ +k.mv:0;go()}else if('dia'in k){$('#ed').value=k.dia;$('#et').focus()}
+else if('add'in k){const d=$('#ed').value,t=$('#et').value.trim();if(d&&t){S.ev.push({d,t});save();go()}}
+else if('del'in k){S.ev.splice(+k.del,1);save();go()}
+else if('per'in k){$('#dlg').innerHTML=`<h2>Marcar o ${per(+k.per)} inteiro como cursado?</h2><div class="chips"><button class="on" data-perok="${k.per}">Marcar</button><button data-close>Cancelar</button></div>`;$('#dlg').showModal()}
+else if('perok'in k){D.filter(d=>d.p===+k.perok&&shown(d)).forEach(d=>d.s=S.s[d.i]='C');save();$('#dlg').close();head();go()}
 else if('only'in k){S.only=k.only==='rest';save();go()}else if('mf'in k){mf=k.mf;go()}else if('mat'in k){const i=+k.mat,d=D[i],had=S.m.includes(i),y=scrollY;S.m=had?S.m.filter(v=>v!==i):[...S.m,i];save();go();scrollTo(0,y);
 const x=had?[]:pairs(D.filter(o=>o!==d&&(o.s==='S'||(S.m.includes(o.i)&&o.s!=='C'))),d);
 if(x.length){$('#dlg').innerHTML=`<h2 class="no">⚠ Alerta de choque</h2><p><b>${d.n}</b> vai chocar com:</p><p>${x.join('<br>')}</p><div class="chips"><button class="on" data-mat="${i}" data-x>Remover da grade</button><button data-close>Manter mesmo assim</button></div>`;$('#dlg').showModal()}
